@@ -31,8 +31,11 @@ def addTasks():
 def removeTasks():
     if not PendingTasks:
         print("There are not current tasks to be removed.")
-    else:    
-        completed = PendingTasks.pop(0)
+    else: 
+        for i, task in enumerate(PendingTasks, start=1):
+            print(f"{i}. {task}")    
+        taskRemove = int(input("Select a task from your list of Pending Tasks to remove (Select a number): "))
+        completed = PendingTasks.pop(taskRemove - 1)
         CompletedTasks.append(completed)
         print(f"The task {completed} has been completed and removed from your To-Do List!")
     
